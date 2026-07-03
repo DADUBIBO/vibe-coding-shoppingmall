@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>한약재 홈페이지 시안</title>
+    <style>
+      :root {
+        color: #2a2119;
+        background: #ede3c9;
+        font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 15% 18%, rgba(190, 139, 66, 0.24), transparent 26%),
+          linear-gradient(135deg, #f1e7cf 0%, #dcc79d 48%, #b8965f 100%);
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 34px 0 42px;
+      }
+
+      .intro {
+        margin-bottom: 22px;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: end;
+      }
+
+      h1 {
+        margin: 0;
+        color: #241914;
+        font-size: 30px;
+        letter-spacing: 0;
+      }
+
+      .intro p {
+        margin: 8px 0 0;
+        color: #5f4a35;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .hint {
+        color: #6a4a25;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        min-height: 570px;
+        border: 1px solid rgba(78, 52, 28, 0.38);
+        border-radius: 8px;
+        background: #f3ead5;
+        box-shadow: 0 18px 42px rgba(55, 36, 20, 0.2);
+        cursor: pointer;
+      }
+
+      .card::before,
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        pointer-events: none;
+      }
+
+      .card::before {
+        border: 1px solid rgba(114, 73, 36, 0.4);
+      }
+
+      .card::after {
+        opacity: 0.42;
+        background:
+          radial-gradient(circle at 12px 12px, transparent 8px, rgba(82, 48, 24, 0.28) 9px, transparent 10px) 0 0 / 38px 38px,
+          linear-gradient(45deg, transparent 47%, rgba(82, 48, 24, 0.18) 48%, rgba(82, 48, 24, 0.18) 52%, transparent 53%) 0 0 / 38px 38px;
+        mask: linear-gradient(#000 0 64px, transparent 64px calc(100% - 64px), #000 calc(100% - 64px));
+      }
+
+      .preview {
+        position: relative;
+        z-index: 1;
+        min-height: 430px;
+        padding: 22px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(75, 47, 23, 0.24);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .brand {
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .hero {
+        min-height: 265px;
+        margin-top: 20px;
+        display: grid;
+        align-items: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.18;
+        letter-spacing: 0;
+      }
+
+      .copy {
+        margin: 13px 0 18px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .shelf {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .jar {
+        min-height: 70px;
+        padding: 9px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .label {
+        position: relative;
+        z-index: 1;
+        padding: 18px 20px 22px;
+        border-top: 1px solid rgba(78, 52, 28, 0.24);
+        background: rgba(255, 252, 242, 0.64);
+      }
+
+      .label h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .label p {
+        margin: 0;
+        color: #604b35;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .a {
+        background: #efe2c3;
+      }
+
+      .a .preview {
+        background:
+          linear-gradient(90deg, rgba(86, 50, 24, 0.08), transparent 24%, transparent 76%, rgba(86, 50, 24, 0.08)),
+          #ead8b1;
+      }
+
+      .a .brand,
+      .a h2 {
+        color: #38200f;
+      }
+
+      .a .eyebrow {
+        color: #875b25;
+      }
+
+      .a .button {
+        color: #f8edd4;
+        background: #50311d;
+      }
+
+      .a .jar {
+        border: 1px solid rgba(94, 59, 28, 0.32);
+        background: rgba(116, 74, 34, 0.12);
+      }
+
+      .b {
+        background: #f4eddc;
+      }
+
+      .b .preview {
+        background:
+          radial-gradient(circle at 82% 34%, rgba(164, 114, 48, 0.2), transparent 24%),
+          linear-gradient(135deg, #fbf5e6 0%, #e4d0a4 100%);
+      }
+
+      .b .brand,
+      .b h2 {
+        color: #1f1b17;
+      }
+
+      .b .eyebrow {
+        color: #9a6d2d;
+      }
+
+      .b .button {
+        color: #231914;
+        background: linear-gradient(135deg, #d7ad55, #f5dc91);
+      }
+
+      .b .jar {
+        border: 1px solid rgba(156, 106, 44, 0.3);
+        background: rgba(255, 248, 227, 0.76);
+      }
+
+      .c {
+        background: #e8dec6;
+      }
+
+      .c .preview {
+        background:
+          linear-gradient(rgba(21, 18, 15, 0.12), rgba(21, 18, 15, 0.12)),
+          linear-gradient(135deg, #473322 0%, #b48a4e 100%);
+        color: #f7ead0;
+      }
+
+      .c .topbar {
+        border-bottom-color: rgba(255, 235, 193, 0.28);
+      }
+
+      .c .brand,
+      .c h2 {
+        color: #fff3d8;
+      }
+
+      .c .eyebrow {
+        color: #f1c466;
+      }
+
+      .c .copy {
+        color: #ead9bc;
+      }
+
+      .c .button {
+        color: #2c1e14;
+        background: #e3b75f;
+      }
+
+      .c .jar {
+        border: 1px solid rgba(250, 224, 171, 0.24);
+        background: rgba(255, 247, 220, 0.1);
+        color: #f9ebcc;
+      }
+
+      .card.selected {
+        outline: 4px solid #8c5b22;
+        outline-offset: 4px;
+      }
+
+      @media (max-width: 900px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .intro {
+          display: block;
+        }
+
+        .hint {
+          display: block;
+          margin-top: 10px;
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>한약재 홈페이지 고급화 방향</h1>
+          <p>맑은 고딕을 기본으로 두고, 누런 느낌은 살리되 문양과 대비를 더해 고급스럽게 정리한 3가지 시안입니다.</p>
+        </div>
+        <span class="hint">마음에 드는 카드를 클릭해 선택하세요</span>
+      </div>
+
+      <section class="cards">
+        <article class="card a" data-choice="a" onclick="toggleSelect(this)">
+          <div class="preview">
+            <div class="topbar">
+              <span class="brand">청온당</span>
+              <span>로그인  회원가입</span>
+            </div>
+            <div class="hero">
+              <div>
+                <p class="eyebrow">전통 한약재 전문</p>
+                <h2>깊게 달인<br />황토빛 신뢰감</h2>
+                <p class="copy">두루마리와 약재 보관함 같은 질감으로 따뜻한 전통감을 강조합니다.</p>
+                <span class="button">제품 둘러보기</span>
+              </div>
+            </div>
+            <div class="shelf">
+              <div class="jar">녹용</div>
+              <div class="jar">당귀</div>
+              <div class="jar">황기</div>
+            </div>
+          </div>
+          <div class="label">
+            <h3>A. 전통 두루마리</h3>
+            <p>현재 분위기를 가장 많이 유지합니다. 따뜻하지만 조금 클래식하고 쇼핑몰보다는 고문서 느낌이 강합니다.</p>
+          </div>
+        </article>
+
+        <article class="card b" data-choice="b" onclick="toggleSelect(this)">
+          <div class="preview">
+            <div class="topbar">
+              <span class="brand">청온당</span>
+              <span>로그인  회원가입</span>
+            </div>
+            <div class="hero">
+              <div>
+                <p class="eyebrow">엄선한 프리미엄 약재</p>
+                <h2>은은한 금박과<br />정갈한 약장</h2>
+                <p class="copy">밝은 한지색 위에 금빛 포인트와 얇은 문양을 넣어 단정한 고급감을 냅니다.</p>
+                <span class="button">추천 약재 보기</span>
+              </div>
+            </div>
+            <div class="shelf">
+              <div class="jar">산수유</div>
+              <div class="jar">작약</div>
+              <div class="jar">대추</div>
+            </div>
+          </div>
+          <div class="label">
+            <h3>B. 정갈한 금박</h3>
+            <p>제가 추천하는 방향입니다. 누런 톤을 세련되게 낮추고, 쇼핑몰답게 읽기 좋은 화면을 만들기 쉽습니다.</p>
+          </div>
+        </article>
+
+        <article class="card c" data-choice="c" onclick="toggleSelect(this)">
+          <div class="preview">
+            <div class="topbar">
+              <span class="brand">청온당</span>
+              <span>로그인  회원가입</span>
+            </div>
+            <div class="hero">
+              <div>
+                <p class="eyebrow">고급 보약재 셀렉션</p>
+                <h2>먹색과 금빛의<br />깊은 대비</h2>
+                <p class="copy">어두운 약장 배경에 금빛 문양을 얹어 가장 묵직하고 프리미엄한 인상입니다.</p>
+                <span class="button">상담 시작</span>
+              </div>
+            </div>
+            <div class="shelf">
+              <div class="jar">침향</div>
+              <div class="jar">공진단</div>
+              <div class="jar">홍삼</div>
+            </div>
+          </div>
+          <div class="label">
+            <h3>C. 어두운 약장</h3>
+            <p>가장 고급스럽지만 전체가 어두워질 수 있습니다. 프리미엄 브랜드 느낌을 강하게 내고 싶을 때 좋습니다.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

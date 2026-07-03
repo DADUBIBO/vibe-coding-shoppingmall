@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>자운본 한약재 홈페이지 시안</title>
+    <style>
+      :root {
+        color: #2a1d14;
+        background: #efe2c2;
+        font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(circle at 16% 13%, rgba(224, 176, 83, 0.34), transparent 28%),
+          radial-gradient(circle at 84% 18%, rgba(104, 59, 26, 0.2), transparent 25%),
+          linear-gradient(135deg, #f5ecd8 0%, #ddc391 48%, #b68a4b 100%);
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .preview-shell {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+        padding: 24px;
+      }
+
+      .preview-shell::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.24;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 32px 32px, rgba(158, 102, 34, 0.28) 1px, transparent 2px) 0 0 / 64px 64px,
+          linear-gradient(90deg, rgba(89, 51, 22, 0.14), transparent 28%, transparent 72%, rgba(89, 51, 22, 0.12));
+      }
+
+      .home {
+        position: relative;
+        z-index: 1;
+        width: min(1200px, 100%);
+        min-height: calc(100vh - 48px);
+        margin: 0 auto;
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        border: 1px solid rgba(91, 55, 25, 0.38);
+        border-radius: 8px;
+        background:
+          linear-gradient(90deg, rgba(95, 57, 25, 0.08), transparent 22%, transparent 78%, rgba(95, 57, 25, 0.08)),
+          #f4e7ca;
+        box-shadow:
+          0 24px 70px rgba(55, 34, 16, 0.3),
+          inset 0 0 0 7px rgba(255, 249, 226, 0.34);
+      }
+
+      .home::before {
+        content: "";
+        position: absolute;
+        inset: 16px;
+        z-index: 1;
+        pointer-events: none;
+        border: 1px solid rgba(188, 135, 47, 0.7);
+        border-radius: 5px;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 235, 170, 0.56),
+          0 0 0 1px rgba(96, 58, 23, 0.16);
+      }
+
+      .pattern-field {
+        position: absolute;
+        inset: 104px 52px 104px;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(2, 190px);
+        grid-template-rows: repeat(2, 190px);
+        justify-content: space-between;
+        align-content: space-between;
+        pointer-events: none;
+      }
+
+      .photo-motif {
+        width: 190px;
+        height: 190px;
+        color: #9a6422;
+        opacity: 0.16;
+        filter: blur(0.65px) saturate(0.72);
+      }
+
+      .photo-motif:nth-child(2),
+      .photo-motif:nth-child(3) {
+        opacity: 0.12;
+      }
+
+      .photo-motif svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .ornament {
+        position: absolute;
+        z-index: 2;
+        pointer-events: none;
+        color: #c18a32;
+      }
+
+      .corner {
+        width: 124px;
+        height: 124px;
+        opacity: 0.54;
+      }
+
+      .corner svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .corner-top-left {
+        top: 24px;
+        left: 24px;
+      }
+
+      .corner-top-right {
+        top: 24px;
+        right: 24px;
+        transform: rotate(90deg);
+      }
+
+      .corner-bottom-right {
+        right: 24px;
+        bottom: 24px;
+        transform: rotate(180deg);
+      }
+
+      .corner-bottom-left {
+        left: 24px;
+        bottom: 24px;
+        transform: rotate(270deg);
+      }
+
+      .nav {
+        position: relative;
+        z-index: 5;
+        height: 84px;
+        padding: 0 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(96, 55, 22, 0.46);
+        border-radius: 50%;
+        color: #4b2b13;
+        background:
+          radial-gradient(circle at 35% 30%, #fff4c2, #d5a346 42%, #9a5e22 100%);
+        box-shadow:
+          inset 0 0 0 4px rgba(255, 246, 211, 0.4),
+          0 0 0 3px rgba(198, 141, 44, 0.18);
+      }
+
+      .brand-mark span {
+        font-size: 20px;
+        font-weight: 800;
+      }
+
+      .brand-name {
+        display: grid;
+        gap: 1px;
+      }
+
+      .brand-name strong {
+        color: #241812;
+        font-size: 25px;
+        letter-spacing: 0;
+      }
+
+      .brand-name span {
+        color: #82602d;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 9px;
+      }
+
+      .nav button,
+      .primary-button,
+      .sub-button {
+        height: 37px;
+        border: 1px solid rgba(92, 53, 25, 0.42);
+        border-radius: 999px;
+        padding: 0 17px;
+        color: #2c1a10;
+        background: rgba(255, 249, 231, 0.72);
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .nav button:last-child,
+      .primary-button {
+        color: #fff0cf;
+        background:
+          linear-gradient(135deg, #764620, #321b10 62%, #20100a);
+        box-shadow: 0 10px 24px rgba(65, 38, 18, 0.24);
+      }
+
+      .sub-button {
+        color: #6b421f;
+        background: rgba(255, 248, 225, 0.2);
+        border-color: rgba(160, 105, 40, 0.44);
+      }
+
+      .hero {
+        position: relative;
+        z-index: 4;
+        min-height: calc(100vh - 212px);
+        padding: 48px 56px 76px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+        gap: 30px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        width: fit-content;
+        margin: 0 0 16px;
+        padding: 7px 13px;
+        border: 1px solid rgba(194, 137, 45, 0.5);
+        border-radius: 999px;
+        color: #865b22;
+        background: rgba(255, 247, 220, 0.72);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      h1 {
+        max-width: 640px;
+        margin: 0;
+        color: #231713;
+        font-size: clamp(42px, 5.2vw, 72px);
+        line-height: 1.07;
+        letter-spacing: 0;
+      }
+
+      .gold-text {
+        display: block;
+        color: transparent;
+        background: linear-gradient(90deg, #4b2b13, #ba7c27 34%, #f0cf78 58%, #6e411b);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      .hero-copy {
+        max-width: 590px;
+        margin: 21px 0 28px;
+        color: #62482f;
+        font-size: 16px;
+        line-height: 1.78;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 11px;
+      }
+
+      .medicine-panel {
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        min-height: 456px;
+        padding: 28px;
+        border: 1px solid rgba(91, 53, 24, 0.38);
+        border-radius: 7px;
+        background:
+          radial-gradient(circle at 80% 12%, rgba(244, 207, 128, 0.16), transparent 27%),
+          linear-gradient(135deg, rgba(55, 31, 18, 0.9), rgba(118, 72, 31, 0.86)),
+          #57351f;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 238, 190, 0.07),
+          inset 0 0 40px rgba(25, 13, 7, 0.32),
+          0 22px 46px rgba(82, 50, 22, 0.24);
+      }
+
+      .medicine-panel::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border: 1px solid rgba(239, 201, 117, 0.48);
+        border-radius: 4px;
+        pointer-events: none;
+        box-shadow: inset 0 0 0 1px rgba(109, 64, 24, 0.45);
+      }
+
+      .medicine-panel::after {
+        content: "紫雲本";
+        position: absolute;
+        right: 18px;
+        bottom: 10px;
+        color: rgba(245, 211, 132, 0.12);
+        font-size: 72px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .panel-title {
+        position: relative;
+        z-index: 2;
+        margin: 0 0 22px;
+        color: #ffe3a0;
+        font-size: 21px;
+        font-weight: 800;
+      }
+
+      .shelf {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .herb-card {
+        position: relative;
+        min-height: 134px;
+        padding: 16px;
+        border: 1px solid rgba(240, 206, 134, 0.34);
+        border-radius: 5px;
+        background:
+          radial-gradient(circle at 78% 20%, rgba(244, 213, 143, 0.18), transparent 34%),
+          rgba(255, 244, 213, 0.08);
+        box-shadow: inset 0 0 0 1px rgba(53, 31, 16, 0.18);
+      }
+
+      .herb-card::before {
+        content: "";
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(239, 201, 117, 0.3);
+      }
+
+      .herb-card strong {
+        display: block;
+        color: #ffe8b4;
+        font-size: 19px;
+      }
+
+      .herb-card span {
+        display: block;
+        margin-top: 8px;
+        color: #dbc49d;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .info-strip {
+        position: relative;
+        z-index: 5;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid rgba(85, 53, 25, 0.2);
+        background: rgba(255, 249, 231, 0.68);
+      }
+
+      .info-item {
+        min-height: 110px;
+        padding: 25px 34px;
+        border-right: 1px solid rgba(85, 53, 25, 0.16);
+      }
+
+      .info-item:last-child {
+        border-right: 0;
+      }
+
+      .info-item strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #2b1d15;
+        font-size: 16px;
+      }
+
+      .info-item span {
+        color: #725439;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .note {
+        width: min(1200px, 100%);
+        margin: 14px auto 0;
+        color: #5f472f;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .preview-shell {
+          padding: 12px;
+        }
+
+        .pattern-field {
+          inset: 110px 26px 90px;
+          grid-template-columns: repeat(2, 132px);
+          grid-template-rows: repeat(2, 132px);
+        }
+
+        .photo-motif {
+          width: 132px;
+          height: 132px;
+        }
+
+        .nav {
+          height: auto;
+          padding: 22px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 36px 24px 72px;
+        }
+
+        .medicine-panel {
+          min-height: auto;
+        }
+
+        .shelf,
+        .info-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .info-item {
+          border-right: 0;
+          border-bottom: 1px solid rgba(85, 53, 25, 0.16);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="preview-shell">
+      <section class="home" aria-label="자운본 한약재 홈페이지 시안">
+        <div class="pattern-field" aria-hidden="true">
+          <div class="photo-motif">
+            <svg viewBox="0 0 180 180" fill="none">
+              <rect x="22" y="22" width="136" height="136" stroke="currentColor" stroke-width="5" />
+              <rect x="31" y="31" width="118" height="118" stroke="#e7be6a" stroke-width="2" />
+              <path d="M45 40c14 8 28 4 36-9M40 45c9 13 5 26-8 35M135 40c-14 8-28 4-36-9M140 45c-9 13-5 26 8 35M45 140c14-8 28-4 36 9M40 135c9-13 5-26-8-35M135 140c-14-8-28-4-36 9M140 135c-9-13-5-26 8-35" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <path d="M90 90c-28-5-43-26-43-47 30 3 53 20 57 46M90 90c5-28 26-43 47-43-3 30-20 53-46 57M90 90c28 5 43 26 43 47-30-3-53-20-57-46M90 90c-5 28-26 43-47 43 3-30 20-53 46-57" fill="currentColor" opacity="0.82" />
+              <circle cx="90" cy="90" r="18" stroke="#f2d084" stroke-width="4" />
+              <path d="M80 90c8-12 20-12 28 0-8 12-20 12-28 0Z" fill="#f2d084" opacity="0.72" />
+            </svg>
+          </div>
+          <div class="photo-motif">
+            <svg viewBox="0 0 180 180" fill="none">
+              <rect x="22" y="22" width="136" height="136" stroke="currentColor" stroke-width="5" />
+              <rect x="31" y="31" width="118" height="118" stroke="#e7be6a" stroke-width="2" />
+              <path d="M45 40c14 8 28 4 36-9M40 45c9 13 5 26-8 35M135 40c-14 8-28 4-36-9M140 45c-9 13-5 26 8 35M45 140c14-8 28-4 36 9M40 135c9-13 5-26-8-35M135 140c-14-8-28-4-36 9M140 135c-9-13-5-26 8-35" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <path d="M90 90c-28-5-43-26-43-47 30 3 53 20 57 46M90 90c5-28 26-43 47-43-3 30-20 53-46 57M90 90c28 5 43 26 43 47-30-3-53-20-57-46M90 90c-5 28-26 43-47 43 3-30 20-53 46-57" fill="currentColor" opacity="0.82" />
+              <circle cx="90" cy="90" r="18" stroke="#f2d084" stroke-width="4" />
+              <path d="M80 90c8-12 20-12 28 0-8 12-20 12-28 0Z" fill="#f2d084" opacity="0.72" />
+            </svg>
+          </div>
+          <div class="photo-motif">
+            <svg viewBox="0 0 180 180" fill="none">
+              <rect x="22" y="22" width="136" height="136" stroke="currentColor" stroke-width="5" />
+              <rect x="31" y="31" width="118" height="118" stroke="#e7be6a" stroke-width="2" />
+              <path d="M45 40c14 8 28 4 36-9M40 45c9 13 5 26-8 35M135 40c-14 8-28 4-36-9M140 45c-9 13-5 26 8 35M45 140c14-8 28-4 36 9M40 135c9-13 5-26-8-35M135 140c-14-8 28-4-36 9M140 135c-9-13-5-26 8-35" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <path d="M90 90c-28-5-43-26-43-47 30 3 53 20 57 46M90 90c5-28 26-43 47-43-3 30-20 53-46 57M90 90c28 5 43 26 43 47-30-3-53-20-57-46M90 90c-5 28-26 43-47 43 3-30 20-53 46-57" fill="currentColor" opacity="0.82" />
+              <circle cx="90" cy="90" r="18" stroke="#f2d084" stroke-width="4" />
+              <path d="M80 90c8-12 20-12 28 0-8 12-20 12-28 0Z" fill="#f2d084" opacity="0.72" />
+            </svg>
+          </div>
+          <div class="photo-motif">
+            <svg viewBox="0 0 180 180" fill="none">
+              <rect x="22" y="22" width="136" height="136" stroke="currentColor" stroke-width="5" />
+              <rect x="31" y="31" width="118" height="118" stroke="#e7be6a" stroke-width="2" />
+              <path d="M45 40c14 8 28 4 36-9M40 45c9 13 5 26-8 35M135 40c-14 8-28 4-36-9M140 45c-9 13-5 26 8 35M45 140c14-8 28-4 36 9M40 135c9-13 5-26-8-35M135 140c-14-8 28-4-36 9M140 135c-9-13-5-26 8-35" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <path d="M90 90c-28-5-43-26-43-47 30 3 53 20 57 46M90 90c5-28 26-43 47-43-3 30-20 53-46 57M90 90c28 5 43 26 43 47-30-3-53-20-57-46M90 90c-5 28-26 43-47 43 3-30 20-53 46-57" fill="currentColor" opacity="0.82" />
+              <circle cx="90" cy="90" r="18" stroke="#f2d084" stroke-width="4" />
+              <path d="M80 90c8-12 20-12 28 0-8 12-20 12-28 0Z" fill="#f2d084" opacity="0.72" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="ornament corner corner-top-left" aria-hidden="true">
+          <svg viewBox="0 0 150 150" fill="none">
+            <path d="M10 134V10h124" stroke="currentColor" stroke-width="2.2" />
+            <path d="M31 111c21-4 18-24 4-20-8 2-9 15 2 16 18 1 28-26 11-37-12-8-28-1-31 15" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="ornament corner corner-top-right" aria-hidden="true">
+          <svg viewBox="0 0 150 150" fill="none">
+            <path d="M10 134V10h124" stroke="currentColor" stroke-width="2.2" />
+            <path d="M31 111c21-4 18-24 4-20-8 2-9 15 2 16 18 1 28-26 11-37-12-8-28-1-31 15" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="ornament corner corner-bottom-right" aria-hidden="true">
+          <svg viewBox="0 0 150 150" fill="none">
+            <path d="M10 134V10h124" stroke="currentColor" stroke-width="2.2" />
+            <path d="M31 111c21-4 18-24 4-20-8 2-9 15 2 16 18 1 28-26 11-37-12-8-28-1-31 15" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="ornament corner corner-bottom-left" aria-hidden="true">
+          <svg viewBox="0 0 150 150" fill="none">
+            <path d="M10 134V10h124" stroke="currentColor" stroke-width="2.2" />
+            <path d="M31 111c21-4 18-24 4-20-8 2-9 15 2 16 18 1 28-26 11-37-12-8-28-1-31 15" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <header class="nav">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <span>紫</span>
+            </div>
+            <div class="brand-name">
+              <strong>자운본</strong>
+              <span>紫雲本</span>
+            </div>
+          </div>
+          <div class="nav-actions">
+            <button type="button">로그인</button>
+            <button type="button">회원가입</button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div>
+            <p class="eyebrow">紫雲本 · 귀한 약재의 본질을 담다</p>
+            <h1>
+              자운본
+              <span class="gold-text">귀한 약재의 본질을 담다</span>
+            </h1>
+            <p class="hero-copy">
+              따뜻한 한지빛과 절제된 금색 문양을 조합해 자운본의 이름이 먼저 보이도록 정돈했습니다.
+              사진에서 주신 사각 회전 문양은 화면 뒤편에 낮은 선명도로 규칙적으로 배치했습니다.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" type="button">자운본 약재 보기</button>
+              <button class="sub-button" type="button">맞춤 상담 문의</button>
+            </div>
+          </div>
+
+          <aside class="medicine-panel" aria-label="추천 한약재">
+            <p class="panel-title">자운본 약재 셀렉션</p>
+            <div class="shelf">
+              <div class="herb-card">
+                <strong>녹용</strong>
+                <span>귀한 원료의 깊은 힘을 상징하는 대표 약재</span>
+              </div>
+              <div class="herb-card">
+                <strong>당귀</strong>
+                <span>전통 처방의 바탕이 되는 부드러운 약재</span>
+              </div>
+              <div class="herb-card">
+                <strong>황기</strong>
+                <span>따뜻한 한지빛과 잘 어울리는 근본 약재</span>
+              </div>
+              <div class="herb-card">
+                <strong>대추</strong>
+                <span>한지빛과 금색 문양을 부드럽게 이어주는 약재</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="info-strip">
+          <div class="info-item">
+            <strong>자운본 紫雲本</strong>
+            <span>브랜드명을 전면에 두고 한자를 함께 써서 전통성과 무게감을 줍니다.</span>
+          </div>
+          <div class="info-item">
+            <strong>귀한 약재의 본질</strong>
+            <span>메인 문구를 짧고 선명하게 바꿔 브랜드 뜻이 바로 보이게 했습니다.</span>
+          </div>
+          <div class="info-item">
+            <strong>은은한 배경 문양</strong>
+            <span>사진의 사각 회전 문양은 4개만 규칙적으로 넣어 배경처럼 보이게 했습니다.</span>
+          </div>
+        </section>
+      </section>
+
+      <p class="note">
+        이 화면은 실제 앱에 적용하기 전 미리보기입니다. 마음에 들면 이 방향으로 실제 홈 화면에 반영할 수 있습니다.
+      </p>
+    </main>
+  </body>
+</html>

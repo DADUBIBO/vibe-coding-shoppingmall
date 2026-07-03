@@ -1,0 +1,32 @@
+{
+  "name": "shopingmall-server",
+  "version": "1.0.0",
+  "description": "Node.js, Express, and MongoDB API server for the shopping mall project.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "migrate:hash-passwords": "node src/scripts/hashPlainUserPasswords.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "mongodb",
+    "mongoose"
+  ],
+  "engines": {
+    "node": "20.x"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
